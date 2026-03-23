@@ -20,9 +20,19 @@ const WEEK_DAYS = [
 ];
 
 export function useCalendarData() {
+  const snapshot = useContext(GridDataContext);
+
   return {
-    nodes: [] as CalendarNodeItem[],
-    items: [] as CalendarScheduledItem[],
+    nodes: Object.values(snapshot?.nodesByParent ?? {}).flat(),
+    items: Object.values(snapshot?.bitsByParent ?? {})
+      .flat()
+      .map((bit) => ({
+        id: bit.id,
+        time: undefined,
+        title: bit.title,
+      })),
     weekDays: WEEK_DAYS,
   };
 }
+import { useContext } from "react";
+import { GridDataContext } from "./use-grid-data";
